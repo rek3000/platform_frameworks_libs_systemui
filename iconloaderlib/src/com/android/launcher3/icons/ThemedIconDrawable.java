@@ -99,8 +99,7 @@ public class ThemedIconDrawable extends FastBitmapDrawable {
         int count = canvas.save();
         canvas.scale(bitmapInfo.mNormalizationScale, bitmapInfo.mNormalizationScale,
             bounds.exactCenterX(), bounds.exactCenterY());
-        mPaint.setColor(colorBg);
-        canvas.drawPath(mBgWrapper.getIconMask(), mPaint);
+        LucentTile.draw(canvas, mBgWrapper.getIconMask(), colorBg, mPaint);
         mMonochromeIcon.draw(canvas);
         canvas.restoreToCount(count);
         if (mBadgeBounds != null) {
@@ -300,7 +299,7 @@ public class ThemedIconDrawable extends FastBitmapDrawable {
         @Override
         public Drawable getThemedDrawable(Context context) {
             int[] colors = getThemedColors(context);
-            Drawable bg = new ColorDrawable(colors[0]);
+            Drawable bg = new LucentTile.TileDrawable(colors[0]);
             float inset = getExtraInsetFraction() / (1 + 2 * getExtraInsetFraction());
             Drawable fg = new InsetDrawable(mThemeData.loadMonochromeDrawable(colors[1]), inset);
             return new CustomAdaptiveIconDrawable(bg, fg);

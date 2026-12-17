@@ -101,6 +101,9 @@ public class ShadowGenerator {
 
     public synchronized void recreateIcon(Bitmap icon, BlurMaskFilter blurMaskFilter,
                                           int ambientAlpha, int keyAlpha, Canvas out) {
+        // Nothing Lucent: `out` usually already holds `icon`; clear it first so translucent
+        // icons are not composited twice (that made generated Lucent tiles darker).
+        out.drawColor(0, android.graphics.PorterDuff.Mode.CLEAR);
         if (ENABLE_SHADOWS) {
             int[] offset = new int[2];
             mBlurPaint.setMaskFilter(blurMaskFilter);
